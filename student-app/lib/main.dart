@@ -67,7 +67,7 @@ class _StudentPortalAppState extends State<StudentPortalApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Trident Crew Student Portal',
+      title: 'Studentpro',
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(

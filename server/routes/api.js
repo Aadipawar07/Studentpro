@@ -15,7 +15,7 @@ const {
 
 const router = express.Router()
 const batchName = '12th CET PCM-02'
-const instituteName = 'Trident Crew Coaching Institute'
+const instituteName = 'Bansal Classes Jalgaon'
 
 function apiError(message, statusCode) {
   return Object.assign(new Error(message), { statusCode })
@@ -328,6 +328,9 @@ async function seedDemoData() {
       let student = await Student.findOne({ email: spec.email }).select('+password')
       if (!student) {
         student = await Student.create(spec)
+      } else if (student.instituteName !== instituteName) {
+        student.instituteName = instituteName
+        await student.save()
       }
       return student
     }),
@@ -438,49 +441,62 @@ async function seedDemoData() {
 
   const testResults = [
     {
-      student: gayatri,
       testCode: 'MT-02',
-      testDate: dateOffset(-7),
-      subjects: ['Physics', 'Chemistry', 'Mathematics'],
-      marksObtained: 238,
-      maxMarks: 300,
-      rank: 12,
+      testDate: new Date('2026-11-18T00:00:00.000Z'),
+      subjects: ['Mathematics', 'Chemistry', 'Physics'],
+      marksObtained: 61,
+      maxMarks: 200,
+      rank: 23,
     },
     {
-      student: gayatri,
+      testCode: 'MT-01',
+      testDate: new Date('2026-11-16T00:00:00.000Z'),
+      subjects: ['Mathematics', 'Chemistry', 'Physics'],
+      marksObtained: 56,
+      maxMarks: 200,
+      rank: 24,
+    },
+    {
       testCode: 'RT-08',
-      testDate: dateOffset(-2),
-      subjects: ['Physics', 'Chemistry', 'Mathematics'],
-      marksObtained: 254,
-      maxMarks: 300,
-      rank: 8,
+      testDate: new Date('2026-11-04T00:00:00.000Z'),
+      subjects: ['Mathematics', 'Chemistry', 'Physics'],
+      marksObtained: 54,
+      maxMarks: 200,
+      rank: 15,
     },
     {
-      student: rohan,
-      testCode: 'MT-02',
-      testDate: dateOffset(-7),
+      testCode: 'RT-07',
+      testDate: new Date('2026-11-01T00:00:00.000Z'),
       subjects: ['Physics', 'Chemistry', 'Mathematics'],
-      marksObtained: 246,
-      maxMarks: 300,
-      rank: 9,
+      marksObtained: 0,
+      maxMarks: 200,
+      rank: null,
     },
     {
-      student: rohan,
-      testCode: 'RT-08',
-      testDate: dateOffset(-2),
-      subjects: ['Physics', 'Chemistry', 'Mathematics'],
-      marksObtained: 261,
-      maxMarks: 300,
-      rank: 5,
+      testCode: 'RT-06',
+      testDate: new Date('2026-10-28T00:00:00.000Z'),
+      subjects: ['Chemistry', 'Physics', 'Mathematics'],
+      marksObtained: 55,
+      maxMarks: 200,
+      rank: 14,
+    },
+    {
+      testCode: 'RT-05',
+      testDate: new Date('2026-10-18T00:00:00.000Z'),
+      subjects: ['Chemistry', 'Physics', 'Mathematics'],
+      marksObtained: 0,
+      maxMarks: 200,
+      rank: null,
     },
   ]
-  for (const result of testResults) {
-    const { student, ...values } = result
-    await upsertSeedRecord(
-      TestResult,
-      { studentId: student._id, testCode: values.testCode },
-      { studentId: student._id, ...values },
-    )
+  for (const student of students) {
+    for (const result of testResults) {
+      await upsertSeedRecord(
+        TestResult,
+        { studentId: student._id, testCode: result.testCode },
+        { studentId: student._id, ...result },
+      )
+    }
   }
 
   const assignments = [
@@ -557,7 +573,7 @@ async function seedDemoData() {
       schedules: schedules.length,
       attendance: attendanceRecords.length,
       punches: students.length * 2,
-      testResults: testResults.length,
+      testResults: testResults.length * students.length,
       assignments: assignments.length,
       resources: resources.length,
       feedback: 1,

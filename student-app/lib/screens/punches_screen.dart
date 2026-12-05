@@ -50,7 +50,8 @@ class _PunchesScreenState extends StudentApiScreenState {
       ...apiStatusWidgets,
     ];
 
-    if (canShowEmptyState || (!isLoading && loadError == null && filtered.isEmpty)) {
+    if (canShowEmptyState ||
+        (!isLoading && loadError == null && filtered.isEmpty)) {
       children.add(
         const StudentEmptyState(
           message: 'No more punches',
@@ -59,20 +60,32 @@ class _PunchesScreenState extends StudentApiScreenState {
       );
     } else {
       for (final group in grouped.entries) {
-        children.add(StudentDateHeader(date: group.key));
+        children.add(
+          StudentDateHeader(
+            date: group.key,
+            format: 'dd MMM yyyy',
+            fontSize: 16,
+            padding: const EdgeInsets.fromLTRB(8, 20, 8, 14),
+          ),
+        );
         for (final punch in group.value) {
           final isIn = punch['direction'] == 'IN';
           children.add(
             StudentCard(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 12,
+              ),
+              margin: const EdgeInsets.only(bottom: 12),
               child: Row(
                 children: [
                   Container(
-                    width: 40,
-                    height: 40,
+                    width: 36,
+                    height: 36,
                     decoration: BoxDecoration(
                       color: isIn
-                          ? const Color(0xFFE9F7EE)
-                          : const Color(0xFFFFEEEE),
+                          ? const Color(0xFF4CAF50)
+                          : const Color(0xFFEF443B),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
@@ -80,28 +93,33 @@ class _PunchesScreenState extends StudentApiScreenState {
                           ? Icons.arrow_forward_rounded
                           : Icons.arrow_back_rounded,
                       color: isIn
-                          ? const Color(0xFF25834A)
-                          : const Color(0xFFC53030),
-                      size: 20,
+                          ? const Color(0xFF176B2F)
+                          : const Color(0xFFB62822),
+                      size: 22,
                     ),
                   ),
-                  const SizedBox(width: 13),
+                  const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
-                      'Punch - ${punch['direction'] ?? ''}',
-                      style: const TextStyle(
-                        color: Color(0xFF292832),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    punch['punchTime']?.toString() ?? '',
-                    style: const TextStyle(
-                      color: Color(0xFF777681),
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Punch - ${punch['direction'] ?? ''}',
+                          style: const TextStyle(
+                            color: Color(0xFF222222),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          punch['punchTime']?.toString() ?? '',
+                          style: const TextStyle(
+                            color: Color(0xFF444444),
+                            fontSize: 14,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -112,7 +130,10 @@ class _PunchesScreenState extends StudentApiScreenState {
       }
     }
 
-    return buildRefreshList(children);
+    return buildRefreshList(
+      children,
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
+    );
   }
 
   static DateTime _dayStart(DateTime date) =>

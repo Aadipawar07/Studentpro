@@ -836,7 +836,7 @@ function TestResultsPage({ students, results, onSave, onDelete, busy }) {
     values.subjects = values.subjects.split(',').map((subject) => subject.trim()).filter(Boolean)
     values.marksObtained = Number(values.marksObtained)
     values.maxMarks = Number(values.maxMarks)
-    values.rank = Number(values.rank)
+    values.rank = values.rank === '' ? null : Number(values.rank)
     if (await onSave(values)) setModal(false)
   }
 
@@ -862,7 +862,7 @@ function TestResultsPage({ students, results, onSave, onDelete, busy }) {
                 <td className="px-5 py-4 text-slate-600 sm:px-6">{formatDate(result.testDate)}</td>
                 <td className="px-5 py-4 text-slate-600 sm:px-6">{(result.subjects || []).join(', ')}</td>
                 <td className="px-5 py-4 font-semibold text-slate-800 sm:px-6">{result.marksObtained}<span className="font-normal text-slate-400"> / {result.maxMarks}</span></td>
-                <td className="px-5 py-4 text-slate-600 sm:px-6">#{result.rank}</td>
+                <td className="px-5 py-4 text-slate-600 sm:px-6">{result.rank ? `#${result.rank}` : '—'}</td>
                 <td className="px-5 py-4 sm:px-6"><button aria-label={`Delete result ${result.testCode}`} className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600" onClick={() => onDelete(result)} type="button"><Trash2 size={16} /></button></td>
               </tr>
             )
@@ -883,7 +883,7 @@ function TestResultsPage({ students, results, onSave, onDelete, busy }) {
               <Field className="sm:col-span-2" label="Subjects (comma separated)"><input className={controlClass} name="subjects" placeholder="Physics, Chemistry, Mathematics" required /></Field>
               <Field label="Marks obtained"><input className={controlClass} min="0" name="marksObtained" required type="number" /></Field>
               <Field label="Maximum marks"><input className={controlClass} min="1" name="maxMarks" required type="number" /></Field>
-              <Field label="Rank"><input className={controlClass} min="1" name="rank" required type="number" /></Field>
+              <Field label="Rank (optional)"><input className={controlClass} min="1" name="rank" type="number" /></Field>
             </div>
             <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
               <button className={secondaryButton} onClick={() => setModal(false)} type="button">Cancel</button>
@@ -1050,8 +1050,8 @@ function Sidebar({ active, onNavigate, mobileOpen, onClose }) {
             <GraduationCap size={22} />
           </span>
           <div>
-            <p className="text-sm font-bold tracking-tight text-slate-900">Trident Crew</p>
-            <p className="text-[11px] font-medium text-slate-500">Institute portal</p>
+            <p className="text-sm font-bold tracking-tight text-slate-900">Bansal Classes Jalgaon</p>
+            <p className="text-[11px] font-medium text-slate-500">Studentpro portal</p>
           </div>
           <button aria-label="Close navigation" className="ml-auto rounded-lg p-2 text-slate-400 hover:bg-slate-100 lg:hidden" onClick={onClose} type="button"><X size={18} /></button>
         </div>
@@ -1316,7 +1316,7 @@ function App() {
           )}
 
           <footer className="mt-10 flex flex-col gap-2 border-t border-slate-200 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {currentDate.getFullYear()} Trident Crew Institute Portal</p>
+            <p>© {currentDate.getFullYear()} Bansal Classes Jalgaon · Studentpro</p>
             <p className="inline-flex items-center gap-1.5"><ShieldCheck size={13} /> Admin workspace</p>
           </footer>
         </main>

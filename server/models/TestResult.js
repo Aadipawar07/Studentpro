@@ -13,7 +13,7 @@ const testResultSchema = new mongoose.Schema(
     subjects: { type: [String], default: [] },
     marksObtained: { type: Number, required: true, min: 0 },
     maxMarks: { type: Number, required: true, min: 1 },
-    rank: { type: Number, required: true, min: 1 },
+    rank: { type: Number, min: 1, default: null },
   },
   { timestamps: true },
 )

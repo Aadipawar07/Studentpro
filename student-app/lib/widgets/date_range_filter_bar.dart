@@ -13,7 +13,7 @@ class DateRangeFilterBar extends StatelessWidget {
   final DateTime? endDate;
   final void Function(DateTime? startDate, DateTime? endDate) onRangeChanged;
 
-  static final DateFormat _dateFormat = DateFormat('dd MMM yyyy');
+  static final DateFormat _dateFormat = DateFormat('d MMM yyyy');
 
   Future<void> _selectStartDate(BuildContext context) async {
     final picked = await showDatePicker(
@@ -49,35 +49,30 @@ class DateRangeFilterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final buttonStyle = OutlinedButton.styleFrom(
       foregroundColor: const Color(0xFF5E49A6),
-      side: const BorderSide(color: Color(0xFFDAD8E2)),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
+      side: const BorderSide(color: Color(0xFF888888)),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
       shape: const StadiumBorder(),
-      textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+      textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w400),
     );
 
     return Wrap(
+      alignment: WrapAlignment.center,
       spacing: 10,
       runSpacing: 8,
       children: [
-        OutlinedButton.icon(
+        OutlinedButton(
           onPressed: () => _selectStartDate(context),
-          icon: const Icon(Icons.calendar_today_outlined, size: 16),
-          label: Text(
-            startDate == null
-                ? 'Start Date'
-                : 'Start Date · ${_dateFormat.format(startDate!)}',
-          ),
           style: buttonStyle,
+          child: Text(
+            startDate == null ? 'Start Date' : _dateFormat.format(startDate!),
+          ),
         ),
-        OutlinedButton.icon(
+        OutlinedButton(
           onPressed: () => _selectEndDate(context),
-          icon: const Icon(Icons.event_outlined, size: 17),
-          label: Text(
-            endDate == null
-                ? 'End Date'
-                : 'End Date · ${_dateFormat.format(endDate!)}',
-          ),
           style: buttonStyle,
+          child: Text(
+            endDate == null ? 'End Date' : _dateFormat.format(endDate!),
+          ),
         ),
       ],
     );

@@ -1,4 +1,4 @@
-# student_app
+# Studentpro
 
 A new Flutter project.
 

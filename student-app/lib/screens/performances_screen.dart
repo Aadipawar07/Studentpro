@@ -32,7 +32,12 @@ class _PerformancesScreenState extends StudentApiScreenState {
     } else {
       for (final group in grouped.entries) {
         children.add(
-          StudentDateHeader(date: group.key, format: 'dd MMM, yyyy'),
+          StudentDateHeader(
+            date: group.key,
+            format: 'dd MMM, yyyy',
+            fontSize: 16,
+            padding: const EdgeInsets.fromLTRB(8, 20, 8, 14),
+          ),
         );
         for (final result in group.value) {
           final marks = _asDouble(result['marksObtained']);
@@ -41,23 +46,27 @@ class _PerformancesScreenState extends StudentApiScreenState {
           final rank = _asDouble(result['rank']).toInt();
           children.add(
             StudentCard(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 12,
+              ),
+              margin: const EdgeInsets.only(bottom: 12),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    width: 42,
-                    height: 42,
+                    width: 36,
+                    height: 36,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFF0EDFA),
+                      color: studentPurple,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
-                      Icons.bar_chart_rounded,
-                      color: studentPurple,
-                      size: 21,
+                      Icons.insert_chart_outlined_rounded,
+                      color: Colors.white,
+                      size: 22,
                     ),
                   ),
-                  const SizedBox(width: 13),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,39 +74,35 @@ class _PerformancesScreenState extends StudentApiScreenState {
                         Text(
                           result['testCode']?.toString() ?? 'Test',
                           style: const TextStyle(
-                            color: Color(0xFF292832),
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF222222),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
                           ),
                         ),
-                        const SizedBox(height: 5),
+                        const SizedBox(height: 2),
                         Text(
                           _subjects(result['subjects']),
                           style: const TextStyle(
-                            color: Color(0xFF777681),
-                            fontSize: 12,
-                            height: 1.4,
+                            color: Color(0xFF292929),
+                            fontSize: 14,
                           ),
                         ),
-                        const SizedBox(height: 9),
-                        Text(
-                          'Marks: ${marks.toStringAsFixed(1)}  ${percentage.toStringAsFixed(1)}%',
+                        const SizedBox(height: 4),
+                        Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                text:
+                                    'Marks: ${marks.toStringAsFixed(1)}  ${percentage.toStringAsFixed(1)}%',
+                              ),
+                              if (rank != 0) TextSpan(text: '    Rank: $rank'),
+                            ],
+                          ),
                           style: const TextStyle(
-                            color: Color(0xFF4A4852),
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF777777),
+                            fontSize: 14,
                           ),
                         ),
-                        if (rank != 0) ...[
-                          const SizedBox(height: 4),
-                          Text(
-                            'Rank: $rank',
-                            style: const TextStyle(
-                              color: Color(0xFF777681),
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
                       ],
                     ),
                   ),
@@ -109,7 +114,10 @@ class _PerformancesScreenState extends StudentApiScreenState {
       }
     }
 
-    return buildRefreshList(children);
+    return buildRefreshList(
+      children,
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
+    );
   }
 
   double _asDouble(dynamic value) {
@@ -118,7 +126,7 @@ class _PerformancesScreenState extends StudentApiScreenState {
   }
 
   String _subjects(dynamic value) {
-    if (value is List) return value.map((item) => item.toString()).join(' • ');
+    if (value is List) return value.map((item) => item.toString()).join(', ');
     return value?.toString() ?? '';
   }
 }

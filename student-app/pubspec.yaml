@@ -1,5 +1,5 @@
 name: student_app
-description: Student portal app for Trident Crew coaching institute.
+description: Student portal app for Bansal Classes Jalgaon.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -15,9 +15,17 @@ dependencies:
   url_launcher: ^6.3.1
 
 dev_dependencies:
+  flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
 
 flutter:
   uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/app_icon.png
+  adaptive_icon_background: "#F5F5F7"
+  adaptive_icon_foreground: assets/app_icon.png

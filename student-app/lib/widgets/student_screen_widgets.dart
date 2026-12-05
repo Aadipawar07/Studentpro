@@ -37,11 +37,15 @@ class StudentDateHeader extends StatelessWidget {
     required this.date,
     this.format = 'd MMM yyyy',
     this.showYesterday = false,
+    this.fontSize = 13,
+    this.padding = const EdgeInsets.fromLTRB(8, 12, 8, 10),
   });
 
   final DateTime date;
   final String format;
   final bool showYesterday;
+  final double fontSize;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +57,7 @@ class StudentDateHeader extends StatelessWidget {
         : DateFormat(format).format(dateOnly);
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 12, 8, 10),
+      padding: padding,
       child: Center(
         child: Text(
           label,
@@ -61,7 +65,7 @@ class StudentDateHeader extends StatelessWidget {
             color: Color(0xFF777681),
             fontSize: 13,
             fontWeight: FontWeight.w600,
-          ),
+          ).copyWith(fontSize: fontSize),
         ),
       ),
     );
@@ -192,7 +196,8 @@ String studentProfileId(Map<String, dynamic> profile) {
 
 String relatedStudentId(dynamic value) {
   if (value is Map) {
-    return (value['_id'] ?? value['id'] ?? value['studentId'])?.toString() ?? '';
+    return (value['_id'] ?? value['id'] ?? value['studentId'])?.toString() ??
+        '';
   }
   return value?.toString() ?? '';
 }

@@ -50,7 +50,8 @@ class _AttendancesScreenState extends StudentApiScreenState {
       ...apiStatusWidgets,
     ];
 
-    if (canShowEmptyState || (!isLoading && loadError == null && filtered.isEmpty)) {
+    if (canShowEmptyState ||
+        (!isLoading && loadError == null && filtered.isEmpty)) {
       children.add(
         const StudentEmptyState(
           message: 'No attendance records for this date range.',
@@ -59,31 +60,43 @@ class _AttendancesScreenState extends StudentApiScreenState {
       );
     } else {
       for (final group in grouped.entries) {
-        children.add(StudentDateHeader(date: group.key));
+        children.add(
+          StudentDateHeader(
+            date: group.key,
+            format: 'dd MMM yyyy',
+            fontSize: 16,
+            padding: const EdgeInsets.fromLTRB(8, 20, 8, 14),
+          ),
+        );
         for (final attendance in group.value) {
           final isPresent = attendance['status'] == 'present';
           children.add(
             StudentCard(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 12,
+              ),
+              margin: const EdgeInsets.only(bottom: 12),
               child: Row(
                 children: [
                   Container(
-                    width: 40,
-                    height: 40,
+                    width: 36,
+                    height: 36,
                     decoration: BoxDecoration(
                       color: isPresent
-                          ? const Color(0xFFE9F7EE)
-                          : const Color(0xFFFFEEEE),
+                          ? const Color(0xFF61C27A)
+                          : const Color(0xFFF36B73),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       isPresent ? Icons.check_rounded : Icons.close_rounded,
                       color: isPresent
-                          ? const Color(0xFF25834A)
-                          : const Color(0xFFC53030),
-                      size: 21,
+                          ? const Color(0xFF1E7137)
+                          : const Color(0xFF9E3037),
+                      size: 22,
                     ),
                   ),
-                  const SizedBox(width: 13),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,30 +104,20 @@ class _AttendancesScreenState extends StudentApiScreenState {
                         Text(
                           attendance['subject']?.toString() ?? 'Attendance',
                           style: const TextStyle(
-                            color: Color(0xFF292832),
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF222222),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 2),
                         Text(
                           attendance['timeSlot']?.toString() ?? '',
                           style: const TextStyle(
-                            color: Color(0xFF777681),
-                            fontSize: 12,
+                            color: Color(0xFF292929),
+                            fontSize: 14,
                           ),
                         ),
                       ],
-                    ),
-                  ),
-                  Text(
-                    isPresent ? 'Present' : 'Absent',
-                    style: TextStyle(
-                      color: isPresent
-                          ? const Color(0xFF25834A)
-                          : const Color(0xFFC53030),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
@@ -125,7 +128,10 @@ class _AttendancesScreenState extends StudentApiScreenState {
       }
     }
 
-    return buildRefreshList(children);
+    return buildRefreshList(
+      children,
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
+    );
   }
 
   static DateTime _dayStart(DateTime date) =>

@@ -50,7 +50,8 @@ class _SchedulesScreenState extends StudentApiScreenState {
       ...apiStatusWidgets,
     ];
 
-    if (canShowEmptyState || (!isLoading && loadError == null && filtered.isEmpty)) {
+    if (canShowEmptyState ||
+        (!isLoading && loadError == null && filtered.isEmpty)) {
       children.add(
         const StudentEmptyState(
           message: 'No schedules found for this date range.',
@@ -59,29 +60,42 @@ class _SchedulesScreenState extends StudentApiScreenState {
       );
     } else {
       for (final group in grouped.entries) {
-        children.add(StudentDateHeader(date: group.key));
+        children.add(
+          StudentDateHeader(
+            date: group.key,
+            format: 'dd MMM yyyy',
+            fontSize: 16,
+            padding: const EdgeInsets.fromLTRB(8, 20, 8, 14),
+          ),
+        );
         for (final schedule in group.value) {
           final isTest = schedule['type'] == 'Test';
           final topics = _asList(schedule['topics']).join(', ');
+          final facultyName = schedule['facultyName']?.toString().trim() ?? '';
           children.add(
             StudentCard(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 12,
+              ),
+              margin: const EdgeInsets.only(bottom: 12),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    width: 42,
-                    height: 42,
+                    width: 36,
+                    height: 36,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFF0EDFA),
+                      color: studentPurple,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
-                      isTest ? Icons.edit_outlined : Icons.menu_book_outlined,
+                      isTest ? Icons.edit_rounded : Icons.menu_book_rounded,
                       size: 20,
-                      color: studentPurple,
+                      color: Colors.white,
                     ),
                   ),
-                  const SizedBox(width: 13),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,23 +103,40 @@ class _SchedulesScreenState extends StudentApiScreenState {
                         Text(
                           schedule['subject']?.toString() ?? 'Class',
                           style: const TextStyle(
-                            color: Color(0xFF292832),
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF222222),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 2),
                         Text(
                           '${schedule['type'] ?? 'Lecture'} • ${schedule['startTime'] ?? ''} - ${schedule['endTime'] ?? ''}',
                           style: const TextStyle(
-                            color: Color(0xFF777681),
-                            fontSize: 12,
+                            color: Color(0xFF292929),
+                            fontSize: 14,
+                            height: 1.35,
                           ),
                         ),
-                        const SizedBox(height: 10),
-                        _detailLine('Faculty', schedule['facultyName']),
-                        const SizedBox(height: 5),
-                        _detailLine('Topics', topics.isEmpty ? '—' : topics),
+                        if (facultyName.isNotEmpty) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            facultyName,
+                            style: const TextStyle(
+                              color: Color(0xFF292929),
+                              fontSize: 14,
+                              height: 1.35,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 2),
+                        Text(
+                          topics.isEmpty ? 'Topics:' : 'Topics: $topics',
+                          style: const TextStyle(
+                            color: Color(0xFF292929),
+                            fontSize: 14,
+                            height: 1.35,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -117,7 +148,10 @@ class _SchedulesScreenState extends StudentApiScreenState {
       }
     }
 
-    return buildRefreshList(children);
+    return buildRefreshList(
+      children,
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
+    );
   }
 
   static DateTime _dayStart(DateTime date) =>
@@ -130,26 +164,5 @@ class _SchedulesScreenState extends StudentApiScreenState {
     if (value is List) return value.map((item) => item.toString()).toList();
     if (value == null) return [];
     return [value.toString()];
-  }
-
-  Widget _detailLine(String label, dynamic value) {
-    return RichText(
-      text: TextSpan(
-        style: const TextStyle(fontSize: 12, height: 1.4),
-        children: [
-          TextSpan(
-            text: '$label: ',
-            style: const TextStyle(
-              color: Color(0xFF777681),
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          TextSpan(
-            text: value?.toString() ?? '—',
-            style: const TextStyle(color: Color(0xFF55545E)),
-          ),
-        ],
-      ),
-    );
   }
 }

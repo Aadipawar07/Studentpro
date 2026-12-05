@@ -52,7 +52,6 @@ class _StudentShellState extends State<StudentShell> {
         student: widget.student,
         selectedItem: _selectedSection,
         onSelect: (section) => setState(() => _selectedSection = section),
-        onLogout: widget.onLogout,
       ),
       body: SafeArea(
         top: false,
