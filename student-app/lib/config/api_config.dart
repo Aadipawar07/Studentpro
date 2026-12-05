@@ -5,8 +5,11 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 
 class ApiConfig {
-  // For a release APK, replace this with your Render HTTPS URL before building.
-  static const String baseUrl = 'http://10.0.2.2:5000/api';
+  // Override with --dart-define=API_BASE_URL=<HTTPS API URL> for a real device.
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://10.0.2.2:5000/api',
+  );
   static const Duration timeout = Duration(seconds: 15);
 
   static final http.Client _client = http.Client();

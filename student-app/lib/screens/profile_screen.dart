@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -30,6 +32,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void initState() {
     super.initState();
     _student = Map<String, dynamic>.from(widget.student);
+    _scheduleRefresh();
   }
 
   @override
@@ -37,7 +40,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.didUpdateWidget(oldWidget);
     if (studentProfileId(oldWidget.student) != studentProfileId(widget.student)) {
       _student = Map<String, dynamic>.from(widget.student);
+      _scheduleRefresh();
     }
+  }
+
+  void _scheduleRefresh() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_refresh());
+    });
   }
 
   Future<void> _refresh() async {

@@ -63,7 +63,7 @@ function secureEqual(left, right) {
   )
 }
 
-function registerCrudRoutes(path, Model) {
+function registerCrudRoutes(path, Model, serializeSingle = (document) => document) {
   router
     .route(path)
     .get(async (_request, response) => {
@@ -80,7 +80,7 @@ function registerCrudRoutes(path, Model) {
     .get(async (request, response) => {
       const document = await Model.findById(request.params.id)
       if (!document) throw apiError('Record not found', 404)
-      response.json(document)
+      response.json(serializeSingle(document))
     })
     .put(async (request, response) => {
       const document = await Model.findById(request.params.id)
@@ -147,7 +147,16 @@ router.post('/auth/change-password', async (request, response) => {
   response.json({ student })
 })
 
-registerCrudRoutes('/students', Student)
+registerCrudRoutes('/students', Student, (student) => ({
+  _id: student._id,
+  fullName: student.fullName,
+  email: student.email,
+  phone: student.phone,
+  dob: student.dob,
+  gender: student.gender,
+  batchName: student.batchName,
+  instituteName: student.instituteName,
+}))
 registerCrudRoutes('/schedules', Schedule)
 registerCrudRoutes('/punches', Punch)
 registerCrudRoutes('/test-results', TestResult)

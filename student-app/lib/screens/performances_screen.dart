@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../widgets/student_screen_widgets.dart';
 import 'student_api_screen.dart';
